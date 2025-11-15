@@ -13,11 +13,12 @@ public class UserDAO {
 	
     public UserDAO() {
         try {
-                //String dbURL = "jdbc:mysql://localhost:3306/znote";
-                String dbURL = "jdbc:mysql://db-instance-jnote.clwkksk2ob9a.ap-northeast-2.rds.amazonaws.com:3306/znote";
-		String dbID = "admin";
-		String dbPassword = "inhatc2021";
-		Class.forName("com.mysql.cj.jdbc.Driver");
+                //String dbURL = "jdbc:mysql://localhost:3306/znote?characterEncoding=UTF-8&serverTimezone=UTC";
+                //String dbURL = "jdbc:mysql://db-instance-jnote.clwkksk2ob9a.ap-northeast-2.rds.amazonaws.com:3306/znote";
+                String dbURL = "jdbc:mysql://localhost:3306/znote?useSSL=false&characterEncoding=UTF-8&serverTimezone=UTC";
+		String dbID = "root";
+		String dbPassword = "Tuvshin@0610";
+		String dbDriver="com.mysql.cj.jdbc.Driver";
 		conn = DriverManager.getConnection(dbURL, dbID, dbPassword);
 		}catch(Exception e) {
 			e.printStackTrace();
@@ -105,3 +106,6 @@ public class UserDAO {
         
         
 }
+
+
+

@@ -26,6 +26,8 @@ import javax.swing.UIManager;
 import javax.swing.plaf.basic.BasicComboBoxUI;
 import javax.swing.plaf.basic.BasicTabbedPaneUI;
 
+import javax.swing.JComponent;
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -72,6 +74,7 @@ public class MainFrame extends javax.swing.JFrame {
     
     public MainFrame() {
         initComponents();
+       
         //sizeComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new Integer[] {16, 18, 20}));
         //탭펜 디자인 설정
         jScrollPane1.setBorder(null);
@@ -156,10 +159,103 @@ public class MainFrame extends javax.swing.JFrame {
         
         loginFrame.setVisible(true);
         
+        
+        backgroundColorComboBox.addActionListener(evt -> {
+    String selectedColor = (String) backgroundColorComboBox.getSelectedItem();
+    Color color = switch (selectedColor) {
+        case "light yellow" -> new Color(255, 253, 208);
+        case "light green" -> new Color(173, 255, 47);
+        case "sky blue" -> new Color(135, 206, 235);
+        case "white" -> Color.WHITE;
+        default -> my_panel.getBackground();
+    };
+    my_panel.setBackground(color);
+});
+
+        
+        styleLabelAsButton(login_lbl_signin);
+        styleLabelAsButton(login_lbl_signup);
+        
+        
+        my_panel.setBackground(new Color(241, 242, 246)); // Very light grey-blue
+        main_panel.setBackground(new Color(241, 242, 246));
+        zettel_panel.setBackground(new Color(241, 242, 246));
+        
+        addShadowEffect(my_panel);
+        addShadowEffect(main_panel);
+        addShadowEffect(zettel_panel);
+        
+        
+        login_lbl_signin.setHorizontalAlignment(SwingConstants.CENTER);
+        login_lbl_signup.setHorizontalAlignment(SwingConstants.CENTER);
+
+        customizeLabelAsButton(login_lbl_signin);
+        customizeLabelAsButton(login_lbl_signup);
+        
+        styleLabelAsButton(join_lbl_signup);
+
+
+        updateFontForAllComponents(getContentPane(), new Font("Roboto", Font.PLAIN, 14));
+
+
+        
     }
     
+    private void styleLabelAsButton(JLabel label) {
+    label.setOpaque(true);
+    label.setBackground(new Color(160, 82, 45)); // Brown background
+    label.setForeground(Color.WHITE); // White text color
+    label.setHorizontalAlignment(SwingConstants.CENTER);
+    label.setCursor(new Cursor(Cursor.HAND_CURSOR)); // Hand cursor
+
+    label.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseEntered(MouseEvent e) {
+            label.setBackground(new Color(139, 69, 19)); // Darker brown on hover
+        }
+
+        @Override
+        public void mouseExited(MouseEvent e) {
+            label.setBackground(new Color(160, 82, 45)); // Restore to original brown
+        }
+    });
+}
+
+   
+    
+    // After other customization methods
+    private static void addShadowEffect(JComponent component) {
+        component.setBorder(BorderFactory.createCompoundBorder(
+            BorderFactory.createMatteBorder(0, 0, 5, 0, new Color(230, 230, 230)),
+            BorderFactory.createEmptyBorder(10, 10, 10, 10)
+    ));
+}
+
     
     
+    private void customizeLabelAsButton(JLabel label) {
+    label.setOpaque(true);
+    label.setBackground(new Color(160, 82, 45)); // Button background
+    label.setForeground(Color.WHITE); // Button text color
+    label.setHorizontalAlignment(SwingConstants.CENTER);
+    label.setCursor(new Cursor(Cursor.HAND_CURSOR)); // Hand cursor
+
+    label.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseEntered(MouseEvent e) {
+            label.setBackground(new Color(139, 69, 19)); // Darker color on hover
+        }
+
+        @Override
+        public void mouseExited(MouseEvent e) {
+            label.setBackground(new Color(160, 82, 45)); // Restore color
+        }
+    });
+}  
+    
+    
+    
+   
     //리스트 커스터마이징
     private void customizeList(JList<String> list) {
     // JList 배경 색상 설정
@@ -186,8 +282,8 @@ public class MainFrame extends javax.swing.JFrame {
 
             return label;
         }
-    });
-}
+    }); 
+} 
     
     
     //텍스트필드 배경 투명하게, 테두리 없애고, 밑줄치는 메서드
@@ -210,7 +306,7 @@ public class MainFrame extends javax.swing.JFrame {
      
      
          //버튼 커스터마이징
-    private void customizeButton(JButton button) {
+    /*private void customizeButton(JButton button) {
     button.setOpaque(true); // 배경을 설정할 수 있도록 함
     button.setBackground(new Color(160, 82, 45)); // 브라운 색상
     button.setForeground(Color.WHITE); // 텍스트는 흰색
@@ -227,7 +323,45 @@ public class MainFrame extends javax.swing.JFrame {
             button.setBackground(new Color(160, 82, 45)); // 기본 브라운으로 복원
         }
     });
+} */
+   
+     private void customizeButton(JButton button) {
+    button.setOpaque(true);
+    button.setBackground(new Color(52, 152, 219)); // Modern blue
+    button.setForeground(Color.WHITE);
+    button.setFocusPainted(false);
+    button.setBorder(BorderFactory.createEmptyBorder(5, 15, 5, 15)); // Padding
+    button.setCursor(new Cursor(Cursor.HAND_CURSOR)); // Hand cursor
+
+    button.addMouseListener(new java.awt.event.MouseAdapter() {
+        public void mouseEntered(java.awt.event.MouseEvent evt) {
+            button.setBackground(new Color(41, 128, 185)); // Darker on hover
+        }
+
+        public void mouseExited(java.awt.event.MouseEvent evt) {
+            button.setBackground(new Color(52, 152, 219)); // Restore original
+        }
+    });
 }
+
+     private void customizeComboBox(JComboBox<String> comboBox) {
+    comboBox.setUI(new BasicComboBoxUI() {
+        @Override
+        protected JButton createArrowButton() {
+            JButton button = super.createArrowButton();
+            button.setBackground(new Color(52, 152, 219));
+            button.setForeground(Color.WHITE);
+            button.setBorder(BorderFactory.createEmptyBorder());
+            return button;
+        }
+    });
+    comboBox.setBackground(new Color(236, 240, 241)); // Light grey
+    comboBox.setForeground(new Color(44, 62, 80)); // Dark text
+    comboBox.setFont(new Font("Roboto", Font.PLAIN, 14)); // Modern font
+}
+
+     
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -712,7 +846,7 @@ public class MainFrame extends javax.swing.JFrame {
                             .addComponent(tf_search)
                             .addComponent(jScrollPane1)))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, main_panelLayout.createSequentialGroup()
-                        .addGap(229, 715, Short.MAX_VALUE)
+                        .addGap(229, 1066, Short.MAX_VALUE)
                         .addComponent(jLabel5))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, main_panelLayout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
@@ -764,7 +898,7 @@ public class MainFrame extends javax.swing.JFrame {
                         .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 152, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(125, Short.MAX_VALUE))
+                .addContainerGap(473, Short.MAX_VALUE))
         );
         zettel_panelLayout.setVerticalGroup(
             zettel_panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -789,6 +923,11 @@ public class MainFrame extends javax.swing.JFrame {
         mypage_lbl_image.setFont(new java.awt.Font("맑은 고딕", 0, 24)); // NOI18N
 
         fontComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "휴먼 엑스포", "휴먼 옛체", "휴먼 편지체" }));
+        fontComboBox.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                fontComboBoxActionPerformed(evt);
+            }
+        });
 
         jLabel6.setFont(new java.awt.Font("휴먼편지체", 0, 18)); // NOI18N
         jLabel6.setText("글꼴");
@@ -847,11 +986,11 @@ public class MainFrame extends javax.swing.JFrame {
         my_panelLayout.setHorizontalGroup(
             my_panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(my_panelLayout.createSequentialGroup()
+                .addGap(55, 55, 55)
+                .addComponent(mypage_lbl_image, javax.swing.GroupLayout.PREFERRED_SIZE, 253, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGroup(my_panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(my_panelLayout.createSequentialGroup()
-                        .addGap(55, 55, 55)
-                        .addComponent(mypage_lbl_image, javax.swing.GroupLayout.PREFERRED_SIZE, 253, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 494, Short.MAX_VALUE)
                         .addGroup(my_panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(mypage_lb_createdat, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, my_panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -870,7 +1009,7 @@ public class MainFrame extends javax.swing.JFrame {
                                 .addComponent(mypage_btn_tag_delete, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addComponent(mypage_btn_user_update, javax.swing.GroupLayout.Alignment.TRAILING)))
                     .addGroup(my_panelLayout.createSequentialGroup()
-                        .addGap(482, 482, 482)
+                        .addGap(235, 235, 235)
                         .addGroup(my_panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(my_panelLayout.createSequentialGroup()
                                 .addComponent(backgroundColorComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -879,7 +1018,7 @@ public class MainFrame extends javax.swing.JFrame {
                             .addComponent(fontComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(sizeComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(0, 0, Short.MAX_VALUE)))
-                .addContainerGap(87, Short.MAX_VALUE))
+                .addContainerGap(26, Short.MAX_VALUE))
         );
         my_panelLayout.setVerticalGroup(
             my_panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1119,10 +1258,12 @@ public class MainFrame extends javax.swing.JFrame {
             
             // 전체 프레임의 모든 컴포넌트의 폰트를 변경
             updateFontForAllComponents(getContentPane(), newFont);
+            
     }//GEN-LAST:event_mypage_btn_changeActionPerformed
 
     private void sizeComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sizeComboBoxActionPerformed
         // TODO add your handling code here:
+       
     }//GEN-LAST:event_sizeComboBoxActionPerformed
 
     private void mypage_btn_user_updateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mypage_btn_user_updateActionPerformed
@@ -1144,6 +1285,13 @@ public class MainFrame extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton1ActionPerformed
 
+    private void fontComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fontComboBoxActionPerformed
+        // TODO add your handling code here:
+        
+    }//GEN-LAST:event_fontComboBoxActionPerformed
+
+    
+    
     /**
      * @param args the command line arguments
      */
@@ -1170,6 +1318,8 @@ public class MainFrame extends javax.swing.JFrame {
             java.util.logging.Logger.getLogger(MainFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
         //</editor-fold>
+        
+      
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {

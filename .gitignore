@@ -1,1 +1,17 @@
-/dist/
+# Java / JSP / IDE / Build files
+.classpath
+.project
+.settings/
+target/
+build/
+out/
+bin/
+.gradle/
+.idea/
+*.iml
+*.class
+*.jar
+*.war
+*.log
+.DS_Store
+
